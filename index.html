@@ -18,7 +18,7 @@
     <meta property="og:image" content="https://canis-nittedal.no/assets/hero-dog.jpg" />
     <title>Canis Nittedal | Hundetrening med mening</title>
     <link rel="icon" href="assets/logo.jpg" type="image/jpeg" />
-    <link rel="stylesheet" href="styles.css?v=rom1" />
+    <link rel="stylesheet" href="styles.css?v=rom2" />
   </head>
   <body>
     <a class="skip-link" href="#hovedinnhold">Hopp til hovedinnhold</a>
@@ -28,7 +28,8 @@
         <a class="brand" href="#topp" aria-label="Canis Nittedal, gå til toppen">
           <img src="assets/logo.jpg" alt="Canis Nittedal" width="346" height="180" />
         </a>
-        <nav aria-label="Hovedmeny">
+        <a class="quick" href="#kalender">Kalender</a><button id="menu" aria-expanded="false" aria-controls="mainnav">Meny ☰</button>
+        <nav id="mainnav" aria-label="Hovedmeny">
           <a href="#hvem-er-vi">Lokalene</a>
           <a href="#trening">Slik trener vi</a>
           <a href="#instruktorer">Om oss</a>
@@ -112,13 +113,13 @@
             <strong>150 kr per person/ekvipasje per time</strong>
           </aside>
         </div>
-<div class="pics"><figure><img src="assets/IMG_5828.webp" alt="Grønt treningsrom med matter og røde stoler"><figcaption>Grønt rom</figcaption></figure><figure><img src="assets/IMG_5821.webp" alt="Rosa treningsrom med vinduer og matter"><figcaption>Rosa rom</figcaption></figure><figure><img src="assets/IMG_5825.webp" alt="Sittebenker og kaffekrok"><figcaption>Fellesareal</figcaption></figure></div></section>
+<div class="pics"><figure><img width="1440" height="1080" src="assets/IMG_5828.webp" alt="Grønt treningsrom med matter og røde stoler"><figcaption>Grønt rom</figcaption></figure><figure><img width="1440" height="1080" src="assets/IMG_5821.webp" alt="Rosa treningsrom med vinduer og matter"><figcaption>Rosa rom</figcaption></figure><figure><img width="1440" height="1080" src="assets/IMG_5825.webp" alt="Sittebenker og kaffekrok"><figcaption>Fellesareal</figcaption></figure></div></section>
 <section class="section" id="kalender">
 <div class="section-heading"><div><p class="eyebrow">Romkalender · test med eksempeltider</p><h2>Prøv romkalenderen</h2></div><p id="guide"></p></div>
 <div class="board">
 <div class="tools"><button id="prev" aria-label="Forrige uke">‹</button><strong id="month"></strong><button id="next" aria-label="Neste uke">›</button><button id="today">I dag</button></div>
 <div id="days"></div><div id="slots"></div>
-<div class="tools"><small>150 kr per ekvipasje per time</small><button id="login">Logg inn</button></div></div>
+<div class="tools"><small>150 kr per ekvipasje per time</small><button id="login" type="button">Logg inn</button></div></div>
 </section>
 <section class="section" id="kurs"><div class="section-heading"><div><p class="eyebrow">Kurs og aktiviteter</p><h2>Hva vil dere lære sammen?</h2></div></div>
 <div class="links"><a href="https://canishundeskole.no/avdelinger/nittedal" target="_blank" rel="noopener"><span>Canis Nittedal ↗</span>Finn kurs og meld deg på</a><a href="https://www.facebook.com/share/18tRzfrUnz/?mibextid=wwXIfr" target="_blank" rel="noopener"><span>Facebook ↗</span>Kurs og oppdateringer</a><a href="https://www.facebook.com/share/1FcYKYFEjn/?mibextid=wwXIfr" target="_blank" rel="noopener"><span>Facebook ↗</span>Flere aktiviteter</a></div></section>
@@ -295,6 +296,11 @@
       updatePauseButton();
       startSlideshow();
 
+const toggleMenu=document.getElementById('menu');
+function closeNav(){toggleMenu.setAttribute('aria-expanded','false')}
+toggleMenu.onclick=()=>toggleMenu.setAttribute('aria-expanded',String(toggleMenu.getAttribute('aria-expanded')!=='true'));
+document.addEventListener('click',ev=>{if(ev.target!==toggleMenu)closeNav()});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&toggleMenu.getAttribute('aria-expanded')==='true'){closeNav();toggleMenu.focus()}});
 const el=id=>document.getElementById(id),box=el('box'),rooms=['Rosa rom','Grønt rom'];
 let day=new Date(),admin=false;
 const dateKey=d=>d.toLocaleDateString('sv-SE'),shift=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12);
@@ -320,6 +326,7 @@ function paint(){
  b.style.gridColumn=r+2;b.style.gridRow=(h-6)+' / span '+(e?e.end-e.start:1);
  b.className=e?(r?'gronn':'rosa'):'free';
  b.textContent=e?e.title+' · '+e.who+' '+h+'–'+e.end:admin?'+ Reserver':'Ledig';
+ b.setAttribute('aria-label',rooms[r]+' kl. '+h+' '+b.textContent);
  if(!e||admin)b.onclick=()=>edit(r,h,e);
  grid.append(b)
  }}}

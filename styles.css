@@ -996,3 +996,44 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:1050px){.header-cta{display:none}nav{flex-wrap:wrap}}
 
 #slots > * { min-width:0; overflow-wrap:anywhere; }
+
+section[id]{scroll-margin-top:5.5rem}
+#menu,.quick{display:none}
+.pics img{height:auto}
+#box input,#box select,#box button,.tools button,#slots button{min-height:44px}
+.tools button,#closeBox{min-width:44px}
+#slots>strong.rosa:nth-child(2),#slots>strong.gronn:nth-child(3){position:sticky;top:85px;z-index:1}
+#box{padding:22px}
+#box h2{font:normal 1.8rem Georgia;margin:8px 0 12px}
+#box input,#box select{font-size:16px}
+@media(max-width:760px){
+.header-inner{min-height:64px;flex-direction:row;gap:6px;align-items:center;padding:6px 0}
+.brand img{width:clamp(78px,23vw,110px);height:48px}
+.quick,#menu{display:inline-flex;align-items:center;min-height:44px;border:none;border-radius:25px;font:650 14px system-ui;text-decoration:none;padding:0 13px;cursor:pointer}
+.quick{margin-left:auto;color:white;background:var(--blue)}
+#menu{background:#eff3f7;color:var(--blue)}
+#mainnav{display:none;position:absolute;left:0;top:100%;width:100%;background:white;box-shadow:0 16px 22px #10283f18;padding:8px 20px 16px;max-height:calc(100dvh - 66px);overflow:auto}
+#menu[aria-expanded=true]+#mainnav{display:block}
+#mainnav a{display:flex;align-items:center;min-height:48px;font-size:16px;border-bottom:1px solid var(--line)}
+section[id]{scroll-margin-top:65px}
+.section{padding-block:42px}
+.section-heading{margin-bottom:22px}
+#kalender{padding-bottom:0}
+#slots>strong.rosa:nth-child(2),#slots>strong.gronn:nth-child(3){top:65px}
+#slots{gap:4px;grid-template-columns:36px 1fr 1fr}
+#slots span{font-size:12px;align-self:center}
+#slots>*{line-height:1.35}
+#days{gap:2px;margin:12px 0}
+#days button{border-radius:12px;font-size:12px}
+#days b{font-size:17px}
+.tools{font-size:14px}
+.tools:first-child{display:grid;grid-template-columns:44px 1fr 44px auto;text-align:center}
+.tools button{padding:5px 8px}
+#month{line-height:1.2}
+.board{padding:12px 8px}
+.contact-list a{display:inline-flex;align-items:center;min-height:44px;max-width:100%}
+.contact-list li{min-width:0;max-width:100%}
+.hero h1{font-size:clamp(2.65rem,12vw,4.5rem)}
+.hero-inner{padding-bottom:10rem}
+}
+@media(max-width:360px){.quick,#menu{font-size:13px;padding-inline:10px}.tools{font-size:12px}.hero-inner{padding-bottom:12rem}}
