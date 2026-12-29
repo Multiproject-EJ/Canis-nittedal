@@ -1043,3 +1043,17 @@ section[id]{scroll-margin-top:65px}
 .rental-contact{border-top:1px solid var(--line);padding-top:12px}
 .rental-contact p{margin:0 0 10px}
 .rental-contact strong{display:block;user-select:all;-webkit-user-select:all;font-size:1.1rem;color:var(--blue)}
+
+#kurs .section-heading{margin-bottom:24px}
+#kurs h2{font-size:clamp(34px,4vw,58px);max-width:none}
+.course-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.course-grid a{display:flex;flex-direction:column;overflow:hidden;border-radius:22px;background:#e2eff8;color:#123757;text-decoration:none;padding:0 20px 20px}
+.course-grid a:first-child{background:#173f69;color:white}
+.course-grid a:last-child{background:#e0eddf;color:#204735}
+.course-grid img{width:calc(100% + 40px);max-width:none;height:clamp(132px,13vw,185px);object-fit:cover;margin:0 -20px 18px}
+.course-grid span{font:bold 14px/1.4 Arial,sans-serif}
+.course-grid h3{font:normal 26px/1.1 Georgia,serif;margin:9px 0;color:inherit}
+.course-grid p{font-size:16px;line-height:1.45;margin:0 0 18px;color:inherit}
+.course-grid strong{margin-top:auto;align-self:flex-start;border-radius:30px;background:white;color:#173f69;padding:11px 16px;font-size:15px}
+.course-grid a:is(:hover,:focus-visible) strong{background:#f5cd83}
+@media(max-width:850px){.course-grid{grid-template-columns:1fr}.course-grid img{height:clamp(124px,35vw,210px)}}
