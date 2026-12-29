@@ -912,3 +912,55 @@ nav a:focus-visible {
     transition: none;
   }
 }
+
+.about-section {
+  border-bottom: 1px solid var(--line);
+}
+
+.about-section .section-heading {
+  align-items: center;
+  margin-bottom: 0;
+}
+
+.about-section p:not(.eyebrow) {
+  max-width: 60ch;
+  color: var(--ink-soft);
+}
+
+.about-section aside {
+  padding: 1.75rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.about-section h3 {
+  margin: 0;
+  color: var(--blue);
+}
+
+.instructor-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  display: flex;
+  flex-direction: column;
+}
+
+.instructor-content > p:not(.instructor-role) {
+  margin: 1rem 0 0;
+}
+
+.instructor-content .contact-list {
+  margin-top: auto;
+}
+
+.instructor-content > p:last-of-type {
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 43rem) {
+  nav {
+    gap: 0.5rem 0.85rem;
+    flex-wrap: wrap;
+  }
+}
