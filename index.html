@@ -18,7 +18,7 @@
     <meta property="og:image" content="https://canis-nittedal.no/assets/hero-dog.jpg" />
     <title>Canis Nittedal | Hundetrening med mening</title>
     <link rel="icon" href="assets/logo.jpg" type="image/jpeg" />
-    <link rel="stylesheet" href="styles.css?v=rom2" />
+    <link rel="stylesheet" href="styles.css?v=rom3" />
   </head>
   <body>
     <a class="skip-link" href="#hovedinnhold">Hopp til hovedinnhold</a>
@@ -109,16 +109,16 @@
           </div>
           <aside>
             <h3>Leie av rom til egentrening</h3>
-            <p>Vi har flere rom du kan leie. Prøv <a href="#kalender">demokalenderen</a>. For faktisk ledighet, kontakt <a href="mailto:trude@canis.no">Trude</a>.</p>
+            <p>Vi har flere rom du kan leie. Se <a href="#kalender">romkalenderen</a>. For leie, kontakt <a href="mailto:trude@canis.no">Trude</a>.</p>
             <strong>150 kr per person/ekvipasje per time</strong>
           </aside>
         </div>
 <div class="pics"><figure><img width="1440" height="1080" src="assets/IMG_5828.webp" alt="Grønt treningsrom med matter og røde stoler"><figcaption>Grønt rom</figcaption></figure><figure><img width="1440" height="1080" src="assets/IMG_5821.webp" alt="Rosa treningsrom med vinduer og matter"><figcaption>Rosa rom</figcaption></figure><figure><img width="1440" height="1080" src="assets/IMG_5825.webp" alt="Sittebenker og kaffekrok"><figcaption>Fellesareal</figcaption></figure></div></section>
 <section class="section" id="kalender">
-<div class="section-heading"><div><p class="eyebrow">Romkalender · test med eksempeltider</p><h2>Prøv romkalenderen</h2></div><p id="guide"></p></div>
+<div class="section-heading"><div><p class="eyebrow">Romkalender · Hellerud gård</p><h2>Når er det ledig?</h2></div><p id="guide"></p></div>
 <div class="board">
 <div class="tools"><button id="prev" aria-label="Forrige uke">‹</button><strong id="month"></strong><button id="next" aria-label="Neste uke">›</button><button id="today">I dag</button></div>
-<div id="days"></div><div id="slots"></div>
+<div id="days"></div><p id="status" role="status"></p><div id="slots"></div>
 <div class="tools"><small>150 kr per ekvipasje per time</small><button id="login" type="button">Logg inn</button></div></div>
 </section>
 <section class="section" id="kurs"><div class="section-heading"><div><p class="eyebrow">Kurs og aktiviteter</p><h2>Hva vil dere lære sammen?</h2></div></div>
@@ -301,54 +301,4 @@ function closeNav(){toggleMenu.setAttribute('aria-expanded','false')}
 toggleMenu.onclick=()=>toggleMenu.setAttribute('aria-expanded',String(toggleMenu.getAttribute('aria-expanded')!=='true'));
 document.addEventListener('click',ev=>{if(ev.target!==toggleMenu)closeNav()});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&toggleMenu.getAttribute('aria-expanded')==='true'){closeNav();toggleMenu.focus()}});
-const el=id=>document.getElementById(id),box=el('box'),rooms=['Rosa rom','Grønt rom'];
-let day=new Date(),admin=false;
-const dateKey=d=>d.toLocaleDateString('sv-SE'),shift=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12);
-let events=[{date:dateKey(day),room:0,start:17,end:20,title:'Valpekurs',who:'Trude'},{date:dateKey(day),room:1,start:10,end:12,title:'Nosework',who:'Lena'}];
-const clash=(book,old)=>events.some(e=>e!==old&&e.date===book.date&&e.room===book.room&&e.start<book.end&&e.end>book.start);
-function paint(){
- el('month').textContent=day.toLocaleDateString('nb-NO',{month:'long',year:'numeric'});
- el('guide').textContent=admin?'Demo · Trude. Endringer forsvinner ved omlasting. Velg en tid for å reservere, eller trykk på en reservasjon for å endre den.':'Tidene er eksempler. Velg en tid for å prøve en forespørsel. Ingen reservasjoner blir sendt eller lagret.';
- el('login').textContent=admin?'Logg ut · Trude':'Logg inn · demo';
- el('days').replaceChildren();
- for(let i=0;i<7;i++){
- let d=shift(day,i-(day.getDay()+6)%7),b=document.createElement('button');
- b.innerHTML=['Man','Tir','Ons','Tor','Fre','Lør','Søn'][i]+'<b>'+d.getDate()+'</b>';
- if(dateKey(d)===dateKey(day))b.className='on';
- b.onclick=()=>{day=d;paint()};el('days').append(b)}
- let grid=el('slots');grid.innerHTML='<span></span><strong class="rosa">Rosa rom</strong><strong class="gronn">Grønt rom</strong>';
- for(let h=8;h<22;h++){
- let time=document.createElement('span');time.textContent=h+':00';grid.append(time);
- for(let r=0;r<2;r++){
- let e=events.find(x=>x.date===dateKey(day)&&x.room===r&&h>=x.start&&h<x.end);
- if(e&&h!==e.start)continue;
- let b=document.createElement(e&&!admin?'strong':'button');
- b.style.gridColumn=r+2;b.style.gridRow=(h-6)+' / span '+(e?e.end-e.start:1);
- b.className=e?(r?'gronn':'rosa'):'free';
- b.textContent=e?e.title+' · '+e.who+' '+h+'–'+e.end:admin?'+ Reserver':'Ledig';
- b.setAttribute('aria-label',rooms[r]+' kl. '+h+' '+b.textContent);
- if(!e||admin)b.onclick=()=>edit(r,h,e);
- grid.append(b)
- }}}
-el('prev').onclick=()=>{day=shift(day,-7);paint()};
-el('next').onclick=()=>{day=shift(day,7);paint()};
-el('today').onclick=()=>{day=new Date();paint()};
-el('closeBox').onclick=()=>box.close();
-el('login').onclick=()=>{
- if(admin){admin=false;paint();return}
- el('inner').innerHTML='<h2>Logg inn</h2><p>Trude Josefsen · testkonto</p><p>I den ferdige løsningen logger du inn med e-post og passord. Her kan du prøve kalenderen uten passord. Endringer forsvinner ved omlasting.</p><button class="go" id="demo">Prøv som Trude</button>';
- el('demo').onclick=()=>{admin=true;box.close();paint()};box.showModal()};
-function edit(r,h,e){
- el('inner').innerHTML='<h2>'+(admin?'Reservasjon':'Forespør leie')+'</h2><p>'+rooms[r]+' · '+day.toLocaleDateString('nb-NO')+'</p><form id="details"><label>Fra kl.<input required type="number" id="from" min="8" max="21"></label><label>Til kl.<input required type="number" id="until" min="9" max="22"></label>'+(admin?'<label>Ansvarlig<select id="who"><option>Trude</option><option>Lena</option><option>Birthe</option><option>Marianne</option></select></label><label>Aktivitet<input id="title" required maxlength="45"></label>':'<p id="cost"></p>')+'<p id="warn" role="alert"></p><button class="go">'+(admin?'Lagre i demo':'Vis forespørsel')+'</button></form>';
- el('from').value=h;el('until').value=e?e.end:h+1;
- if(admin){el('title').value=e?.title||'';el('who').value=e?.who||'Trude';
- if(e){let del=document.createElement('button');del.textContent='Fjern reservasjon';del.onclick=()=>{events=events.filter(x=>x!==e);box.close();paint()};el('inner').append(del)}}
- else{el('details').oninput=()=>el('cost').textContent=Math.max(0,el('until').value-el('from').value)*150+' kr per ekvipasje';el('details').oninput()}
- el('details').onsubmit=ev=>{
- ev.preventDefault();let book={date:dateKey(day),room:r,start:+el('from').value,end:+el('until').value};
- if(book.end<=book.start||clash(book,e)){el('warn').textContent='Velg et gyldig, ledig tidsrom.';return}
- if(admin){book.title=el('title').value.trim();if(!book.title)return;book.who=el('who').value;if(e)Object.assign(e,book);else events.push(book);box.close();paint()}
- else{el('inner').innerHTML='<h2>Utkast til Trude</h2><p>Hei! Kan jeg leie '+rooms[r].toLowerCase()+' den '+day.toLocaleDateString('nb-NO')+' kl. '+book.start+'–'+book.end+'?</p><p>Demo · Ingen melding er sendt. Leie må bekreftes av utleier.</p>'}
- };box.showModal()}
-paint();
-</script></body></html>
+</script><script src="calendar.js?v=1"></script></body></html>

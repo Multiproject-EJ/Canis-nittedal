@@ -1037,3 +1037,5 @@ section[id]{scroll-margin-top:65px}
 .hero-inner{padding-bottom:10rem}
 }
 @media(max-width:360px){.quick,#menu{font-size:13px;padding-inline:10px}.tools{font-size:12px}.hero-inner{padding-bottom:12rem}}
+
+.hours{display:grid;grid-template-columns:1fr 1fr;gap:12px}#status{font-size:14px;text-align:center;color:var(--ink-soft)}#box .go{text-align:center}#box a:not([href]){opacity:.45;pointer-events:none}#box #remove{color:#96204d}#slots strong{display:grid;place-items:center}#slots .free:is(strong){font-weight:400}#slots button{font-size:14px}#box label{font-size:15px}#warn:empty{display:none}
