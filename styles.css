@@ -1057,3 +1057,9 @@ section[id]{scroll-margin-top:65px}
 .course-grid strong{margin-top:auto;align-self:flex-start;border-radius:30px;background:white;color:#173f69;padding:11px 16px;font-size:15px}
 .course-grid a:is(:hover,:focus-visible) strong{background:#f5cd83}
 @media(max-width:850px){.course-grid{grid-template-columns:1fr}.course-grid img{height:clamp(124px,35vw,210px)}}
+
+.pics{grid-template-columns:repeat(6,minmax(0,1fr))}
+.pics figure{grid-column:span 2}
+.pics figure:nth-child(-n+2){grid-column:span 3}
+.pics img{object-fit:cover}
+@media(max-width:700px){.pics{gap:10px}.pics figure:nth-child(-n+2){grid-column:span 6}.pics figure:nth-child(n+3) img{aspect-ratio:1;border-radius:12px}}
