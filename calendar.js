@@ -21,8 +21,28 @@ async function request(path,method='GET',payload,auth=token){
 function node(tag,text,cls=''){
  const n=document.createElement(tag);n.textContent=text;n.className=cls;return n;
 }
+const changePassword=node('button','Endre passord');
+changePassword.hidden=true;
+$('login').before(changePassword);
+changePassword.onclick=()=>{
+ if(!token)return;
+ modal('Endre kalenderpassord','<form id="change"><label>Nytt passord<input type="password" autocomplete="new-password" required minlength="8" id="newpass"></label><label>Gjenta passord<input type="password" autocomplete="new-password" required minlength="8" id="repeatpass"></label><button class="go">Lagre nytt passord</button></form>');
+ $('change').onsubmit=async ev=>{
+  ev.preventDefault();
+  if(!token||saving)return;
+  if($('newpass').value!==$('repeatpass').value){$('warn').textContent='Passordene er ikke like.';return}
+  saving=true;
+  try{
+   const updated=await request('/auth/v1/user','PUT',{password:$('newpass').value});
+   if(!updated?.id)throw Error();
+   $('inner').innerHTML='<h2>Passordet er endret</h2><p>Bruk det nye kalenderpassordet neste gang du logger inn.</p>';
+  }catch(err){$('warn').textContent=err.status===422?'Passordet ble ikke godkjent. Velg et annet passord.':'Kunne ikke endre passordet. Logg inn på nytt og prøv igjen.'}
+  finally{saving=false}
+ };
+};
 function paint(){
  $('month').textContent=date.toLocaleDateString('nb-NO',{month:'long',year:'numeric',timeZone:'UTC'});
+ changePassword.hidden=!token;
  $('login').textContent=token?'Logg ut':'Logg inn';
  $('guide').textContent=token?'Velg en tid for å reservere, eller trykk på en aktivitet for å endre den.':'Kalenderen viser registrerte reservasjoner. Velg en tid og spør om leie. Trude må bekrefte at rommet er ledig.';
  const days=$('days');days.replaceChildren();
