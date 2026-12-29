@@ -117,7 +117,7 @@ $('login').onclick=()=>{
 function edit(room,h,e){
  const admin=!!token;
  modal(admin?'Reservasjon':'Forespør leie','<p>'+rooms[room]+' · '+label(date)+'</p><form id="booking"><div class="hours"><label>Fra kl.<input required type="number" id="begins" min="'+(admin?8:h)+'" max="21"></label><label>Til kl.<input required type="number" id="ends" min="9" max="22"></label></div>'+
- (admin?'<label>Ansvarlig<select id="host"><option>Trude</option><option>Lena</option><option>Birthe</option><option>Marianne</option></select></label><label>Aktivitet<input id="activity" required maxlength="45"></label>'+(e?'':'<label>Antall uker, inkludert denne<input type="number" id="weeks" required min="1" max="52" value="1"></label>')+'<button class="go">Lagre reservasjon</button>':'<p id="price"></p><div class="request-links"><a class="go" id="sms">Send SMS</a><a class="go" id="mail">Send e-post</a></div><a class="call-trude" href="tel:+4790644408">Ring Trude · 906 44 408</a><p>Vent på bekreftelse fra Trude før du møter opp.</p>')+'</form>'+(e?'<button id="remove">Slett denne reservasjonen</button>':''));
+ (admin?'<label>Ansvarlig<select id="host"><option>Trude</option><option>Lena</option><option>Birthe</option><option>Marianne</option></select></label><label>Aktivitet<input id="activity" required maxlength="45"></label>'+(e?'':'<label>Antall uker, inkludert denne<input type="number" id="weeks" required min="1" max="52" value="1"></label>')+'<button class="go">Lagre reservasjon</button>':'<p id="price"></p><div class="rental-contact"><p>Send forespørsel til Trude på e-post eller SMS.</p><strong>trude@canis.no</strong><strong>906 44 408</strong></div>')+'</form>'+(e?'<button id="remove">Slett denne reservasjonen</button>':''));
  $('begins').value=h;$('ends').value=e?.ends??h+1;
  const overlaps=(a,b)=>events.some(x=>x!==e&&x.room===room&&x.begins<b&&a<x.ends);
  function validate(){
@@ -126,15 +126,6 @@ function edit(room,h,e){
   $('warn').textContent=ok?'':'Sjekk tidsrommet og at rommet er ledig.';
   if(!admin){
    $('price').textContent=ok?(b-a)*150+' kr per ekvipasje':'';
-   if(ok){
-    const message='Hei Trude! Kan jeg leie '+rooms[room].toLowerCase()+' '+label(date)+' kl. '+time(a)+'–'+time(b)+'?';
-    const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-    $('sms').href='sms:+4790644408'+(ios?'&':'?')+'body='+encodeURIComponent(message);
-    $('mail').href='mailto:trude@canis.no?subject=Romleie&body='+encodeURIComponent(message+'\n\nNavn og telefon: ');
-   }else{
-    $('sms').removeAttribute('href');
-    $('mail').removeAttribute('href');
-   }
   }
   return ok
  }

@@ -1040,6 +1040,6 @@ section[id]{scroll-margin-top:65px}
 
 .hours{display:grid;grid-template-columns:1fr 1fr;gap:12px}#status{font-size:14px;text-align:center;color:var(--ink-soft)}#box .go{text-align:center}#box a:not([href]){opacity:.45;pointer-events:none}#box #remove{color:#96204d}#slots strong{display:grid;place-items:center}#slots .free:is(strong){font-weight:400}#slots button{font-size:14px}#box label{font-size:15px}#warn:empty{display:none}
 
-#box .request-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}
-#box .request-links a,#box .call-trude{display:flex;align-items:center;justify-content:center;min-height:46px;padding:9px 6px;text-decoration:none;text-align:center;margin:0}
-#box .request-links a:hover,#box .call-trude:hover{text-decoration:underline}
+.rental-contact{border-top:1px solid var(--line);padding-top:12px}
+.rental-contact p{margin:0 0 10px}
+.rental-contact strong{display:block;user-select:all;-webkit-user-select:all;font-size:1.1rem;color:var(--blue)}
