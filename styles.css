@@ -964,3 +964,35 @@ nav a:focus-visible {
     flex-wrap: wrap;
   }
 }
+
+.pics,.links{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.pics figure{margin:0;position:relative}
+.pics img{width:100%;aspect-ratio:4/3;display:block;border-radius:18px}
+.pics figcaption{position:absolute;bottom:12px;left:12px;background:#ffffffef;border-radius:20px;padding:6px 14px;font-weight:bold;font-size:14px}
+.links a,.board,#box{background:white;border:1px solid #dce3eb;border-radius:22px;padding:clamp(12px,3vw,30px);color:#173f69}
+.links a{font:28px Georgia;text-decoration:none}
+.links a:first-child,.board button.on,#box .go{background:#173f69;color:white}
+.links a span{display:block;font:bold 14px Arial;margin-bottom:25px}
+.links a:hover{background:#f5cd83;color:#173f69}
+#kalender{padding-bottom:0}
+.tools,#days{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
+.tools button,#days button,#box button,#box a{border:none;padding:9px 13px;background:#eef3f7;color:#173f69;border-radius:18px;font-weight:bold;cursor:pointer}
+#days{margin:20px 0;flex-wrap:nowrap}
+#days button{flex:1;padding:10px 0;font-size:14px}
+#days b{display:block;font-size:20px}
+#slots{display:grid;grid-template-columns:auto 1fr 1fr;gap:5px;margin-bottom:20px;text-align:center;align-items:stretch}
+#slots>*{padding:8px 3px;font-size:14px;border-radius:9px;border:none}
+#slots button{cursor:pointer}
+#slots .free{background:#f5f8fa;color:#446458}
+#slots button:hover,.tools button:hover,#days button:hover{box-shadow:inset 0 0 0 2px #dba649}
+.rosa{background:#fbe3ed;color:#903762}.gronn{background:#dbf2e6;color:#256445}
+body:has(dialog[open]){overflow:hidden}
+#box{position:fixed;inset:0;margin:auto;width:min(420px,94vw);max-height:90dvh;overflow:auto}
+#box::backdrop{background:#0b2849aa}
+#box label,#box input,#box select,#box a,#box .go{display:block;width:100%;margin:8px 0}
+#box input,#box select{padding:10px;border-radius:8px;border:1px solid #ccd6df;font:inherit}
+#closeBox{float:right}#warn{color:#983357}
+@media(max-width:760px){.links,.pics{grid-template-columns:1fr}.links a{padding:20px}.links a span{margin-bottom:8px}.tools button{padding:7px 10px}}
+@media(max-width:1050px){.header-cta{display:none}nav{flex-wrap:wrap}}
+
+#slots > * { min-width:0; overflow-wrap:anywhere; }

@@ -18,7 +18,7 @@
     <meta property="og:image" content="https://canis-nittedal.no/assets/hero-dog.jpg" />
     <title>Canis Nittedal | Hundetrening med mening</title>
     <link rel="icon" href="assets/logo.jpg" type="image/jpeg" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=rom1" />
   </head>
   <body>
     <a class="skip-link" href="#hovedinnhold">Hopp til hovedinnhold</a>
@@ -29,10 +29,10 @@
           <img src="assets/logo.jpg" alt="Canis Nittedal" width="346" height="180" />
         </a>
         <nav aria-label="Hovedmeny">
-          <a href="#hvem-er-vi">Hvem er vi</a>
+          <a href="#hvem-er-vi">Lokalene</a>
           <a href="#trening">Slik trener vi</a>
-          <a href="#instruktorer">Instruktører</a>
-          <a href="#kurs">Kurs</a>
+          <a href="#instruktorer">Om oss</a>
+          <a href="#kalender">Kalender</a><a href="#kurs">Kurs</a>
         </nav>
         <a class="header-cta" href="#kurs">
           Se aktuelle kurs
@@ -62,7 +62,7 @@
               Kurs og påmelding
               <span aria-hidden="true">↗</span>
             </a>
-            <a class="button button-ghost" href="#instruktorer">Møt instruktørene</a>
+            <a class="button button-ghost" href="#instruktorer">Bli kjent med oss</a>
           </div>
           <div class="hero-controls" aria-label="Bildevisning">
             <button
@@ -102,57 +102,27 @@
         <div class="section-heading">
           <div>
             <p class="eyebrow">Canis Nittedal</p>
-            <h2>Hvem er vi?</h2>
+            <h2>Lokalene våre</h2>
             <p>Vi er Lena Syversen og Trude Josefsen. Sammen driver vi Canis avdeling Nittedal i oppvarmede lokaler på Hellerud gård, Bråteveien 200.</p>
             <p>Vi deler lokalene med Birthe Holck Pettersen fra Sterke Poter og Marianne Lund, som holder utstillingstrening og trener med egne hunder.</p>
           </div>
           <aside>
             <h3>Leie av rom til egentrening</h3>
-            <p>Vi har flere rom du kan leie. I kalenderen ser du når lokalene er reservert til aktivitetene våre.</p>
+            <p>Vi har flere rom du kan leie. Prøv <a href="#kalender">demokalenderen</a>. For faktisk ledighet, kontakt <a href="mailto:trude@canis.no">Trude</a>.</p>
             <strong>150 kr per person/ekvipasje per time</strong>
           </aside>
         </div>
-      </section>
-
-      <section id="kurs" class="section courses-section">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Kurstilbud</p>
-            <h2>Finn kurset som passer dere.</h2>
-          </div>
-          <p>
-            Enten dere trenger en god start, mer ro i hverdagen eller nye
-            utfordringer, finner vi et opplegg som passer.
-          </p>
-        </div>
-
-        <div class="course-link-panel live-course-panel">
-          <div>
-            <p class="eyebrow">Aktuelle kurs</p>
-            <h3>Kurs dere kan melde dere på nå.</h3>
-            <p id="course-feed-status" class="course-link-note" aria-live="polite">
-              Oppdateres automatisk fra kurslisten.
-            </p>
-          </div>
-          <ul id="live-course-list" class="live-course-list">
-            <li>
-              <a
-                href="https://canishundeskole.no/kurs?avdeling=Nittedal"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <span class="live-course-copy">
-                  <strong>Se alle Nittedal-kurs</strong>
-                  <span class="live-course-date">Se kursoversikten hos Canis</span>
-                </span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="trening" class="section training-section">
+<div class="pics"><figure><img src="assets/IMG_5828.webp" alt="Grønt treningsrom med matter og røde stoler"><figcaption>Grønt rom</figcaption></figure><figure><img src="assets/IMG_5821.webp" alt="Rosa treningsrom med vinduer og matter"><figcaption>Rosa rom</figcaption></figure><figure><img src="assets/IMG_5825.webp" alt="Sittebenker og kaffekrok"><figcaption>Fellesareal</figcaption></figure></div></section>
+<section class="section" id="kalender">
+<div class="section-heading"><div><p class="eyebrow">Romkalender · test med eksempeltider</p><h2>Prøv romkalenderen</h2></div><p id="guide"></p></div>
+<div class="board">
+<div class="tools"><button id="prev" aria-label="Forrige uke">‹</button><strong id="month"></strong><button id="next" aria-label="Neste uke">›</button><button id="today">I dag</button></div>
+<div id="days"></div><div id="slots"></div>
+<div class="tools"><small>150 kr per ekvipasje per time</small><button id="login">Logg inn</button></div></div>
+</section>
+<section class="section" id="kurs"><div class="section-heading"><div><p class="eyebrow">Kurs og aktiviteter</p><h2>Hva vil dere lære sammen?</h2></div></div>
+<div class="links"><a href="https://canishundeskole.no/avdelinger/nittedal" target="_blank" rel="noopener"><span>Canis Nittedal ↗</span>Finn kurs og meld deg på</a><a href="https://www.facebook.com/share/18tRzfrUnz/?mibextid=wwXIfr" target="_blank" rel="noopener"><span>Facebook ↗</span>Kurs og oppdateringer</a><a href="https://www.facebook.com/share/1FcYKYFEjn/?mibextid=wwXIfr" target="_blank" rel="noopener"><span>Facebook ↗</span>Flere aktiviteter</a></div></section>
+<section id="trening" class="section training-section">
         <div class="training-copy">
           <p class="eyebrow light">Slik trener vi</p>
           <h2>Trygg trening hunden forstår.</h2>
@@ -189,10 +159,10 @@
       <section id="instruktorer" class="section instructors-section">
         <div class="section-heading compact">
           <div>
-            <p class="eyebrow">Instruktører</p>
+            <p class="eyebrow">Om oss</p>
             <h2>Erfaring, faglighet og treningsglede.</h2>
           </div>
-          <p>Ta kontakt direkte med instruktøren som passer for deg og hunden din.</p>
+          <p>Bli kjent med oss og ta gjerne kontakt om det du og hunden din vil lære.</p>
         </div>
 
         <div class="instructor-grid">
@@ -267,7 +237,7 @@
       </div>
     </footer>
 
-    <script>
+    <dialog id="box"><button id="closeBox" aria-label="Lukk">×</button><div id="inner"></div></dialog><script>
       document.getElementById("year").textContent = new Date().getFullYear();
 
       const slides = [...document.querySelectorAll("[data-hero-slide]")];
@@ -325,103 +295,53 @@
       updatePauseButton();
       startSlideshow();
 
-      const courseFeedUrl =
-        "https://docs.google.com/spreadsheets/d/e/2PACX-1vSybrSF1SWVz_UgzgJ0Y8KK1iQMY4RfnXGFcyt_o1KdziV27Aj5vkAengHizoU0D4A9dqmuW2HN7D29/pub?gid=172904867&single=true&output=csv";
-      const courseList = document.getElementById("live-course-list");
-      const courseFeedStatus = document.getElementById("course-feed-status");
-
-      function parseCsv(text) {
-        const rows = [];
-        let row = [];
-        let value = "";
-        let quoted = false;
-
-        for (let index = 0; index < text.length; index += 1) {
-          const character = text[index];
-          const nextCharacter = text[index + 1];
-
-          if (character === '"' && quoted && nextCharacter === '"') {
-            value += '"';
-            index += 1;
-          } else if (character === '"') {
-            quoted = !quoted;
-          } else if (character === "," && !quoted) {
-            row.push(value.trim());
-            value = "";
-          } else if ((character === "\n" || character === "\r") && !quoted) {
-            if (character === "\r" && nextCharacter === "\n") {
-              index += 1;
-            }
-            row.push(value.trim());
-            if (row.some(Boolean)) rows.push(row);
-            row = [];
-            value = "";
-          } else {
-            value += character;
-          }
-        }
-
-        row.push(value.trim());
-        if (row.some(Boolean)) rows.push(row);
-        return rows;
-      }
-
-      function validCourseUrl(value) {
-        try {
-          const url = new URL(value);
-          return url.protocol === "https:" && url.hostname === "canishundeskole.no";
-        } catch {
-          return false;
-        }
-      }
-
-      function loadCourses() {
-        fetch(courseFeedUrl, { cache: "no-store" })
-          .then((response) => {
-            if (!response.ok) throw new Error("Kurslisten kunne ikke hentes.");
-            return response.text();
-          })
-          .then((csv) => {
-            const courses = parseCsv(csv)
-              .slice(1)
-              .filter(([name, , url]) => name && validCourseUrl(url));
-
-            if (!courses.length) throw new Error("Kurslisten er tom.");
-
-            courseList.replaceChildren(
-              ...courses.map(([name, date, url]) => {
-                const item = document.createElement("li");
-                const link = document.createElement("a");
-                const copy = document.createElement("span");
-                const title = document.createElement("strong");
-                const courseDate = document.createElement("span");
-                const arrow = document.createElement("span");
-                link.href = url;
-                link.target = "_blank";
-                link.rel = "noreferrer";
-                copy.className = "live-course-copy";
-                title.textContent = name;
-                courseDate.className = "live-course-date";
-                courseDate.textContent = date || "Dato kommer";
-                copy.append(title, courseDate);
-                arrow.setAttribute("aria-hidden", "true");
-                arrow.textContent = "↗";
-                link.append(copy, arrow);
-                item.append(link);
-                return item;
-              }),
-            );
-            courseFeedStatus.textContent =
-              "Oppdateres automatisk fra kurslisten.";
-          })
-          .catch(() => {
-            courseFeedStatus.textContent =
-              "Den automatiske listen er midlertidig utilgjengelig. Bruk lenken til kursoversikten.";
-          });
-      }
-
-      loadCourses();
-      window.setInterval(loadCourses, 5 * 60 * 1000);
-    </script>
-  </body>
-</html>
+const el=id=>document.getElementById(id),box=el('box'),rooms=['Rosa rom','Grønt rom'];
+let day=new Date(),admin=false;
+const dateKey=d=>d.toLocaleDateString('sv-SE'),shift=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12);
+let events=[{date:dateKey(day),room:0,start:17,end:20,title:'Valpekurs',who:'Trude'},{date:dateKey(day),room:1,start:10,end:12,title:'Nosework',who:'Lena'}];
+const clash=(book,old)=>events.some(e=>e!==old&&e.date===book.date&&e.room===book.room&&e.start<book.end&&e.end>book.start);
+function paint(){
+ el('month').textContent=day.toLocaleDateString('nb-NO',{month:'long',year:'numeric'});
+ el('guide').textContent=admin?'Demo · Trude. Endringer forsvinner ved omlasting. Velg en tid for å reservere, eller trykk på en reservasjon for å endre den.':'Tidene er eksempler. Velg en tid for å prøve en forespørsel. Ingen reservasjoner blir sendt eller lagret.';
+ el('login').textContent=admin?'Logg ut · Trude':'Logg inn · demo';
+ el('days').replaceChildren();
+ for(let i=0;i<7;i++){
+ let d=shift(day,i-(day.getDay()+6)%7),b=document.createElement('button');
+ b.innerHTML=['Man','Tir','Ons','Tor','Fre','Lør','Søn'][i]+'<b>'+d.getDate()+'</b>';
+ if(dateKey(d)===dateKey(day))b.className='on';
+ b.onclick=()=>{day=d;paint()};el('days').append(b)}
+ let grid=el('slots');grid.innerHTML='<span></span><strong class="rosa">Rosa rom</strong><strong class="gronn">Grønt rom</strong>';
+ for(let h=8;h<22;h++){
+ let time=document.createElement('span');time.textContent=h+':00';grid.append(time);
+ for(let r=0;r<2;r++){
+ let e=events.find(x=>x.date===dateKey(day)&&x.room===r&&h>=x.start&&h<x.end);
+ if(e&&h!==e.start)continue;
+ let b=document.createElement(e&&!admin?'strong':'button');
+ b.style.gridColumn=r+2;b.style.gridRow=(h-6)+' / span '+(e?e.end-e.start:1);
+ b.className=e?(r?'gronn':'rosa'):'free';
+ b.textContent=e?e.title+' · '+e.who+' '+h+'–'+e.end:admin?'+ Reserver':'Ledig';
+ if(!e||admin)b.onclick=()=>edit(r,h,e);
+ grid.append(b)
+ }}}
+el('prev').onclick=()=>{day=shift(day,-7);paint()};
+el('next').onclick=()=>{day=shift(day,7);paint()};
+el('today').onclick=()=>{day=new Date();paint()};
+el('closeBox').onclick=()=>box.close();
+el('login').onclick=()=>{
+ if(admin){admin=false;paint();return}
+ el('inner').innerHTML='<h2>Logg inn</h2><p>Trude Josefsen · testkonto</p><p>I den ferdige løsningen logger du inn med e-post og passord. Her kan du prøve kalenderen uten passord. Endringer forsvinner ved omlasting.</p><button class="go" id="demo">Prøv som Trude</button>';
+ el('demo').onclick=()=>{admin=true;box.close();paint()};box.showModal()};
+function edit(r,h,e){
+ el('inner').innerHTML='<h2>'+(admin?'Reservasjon':'Forespør leie')+'</h2><p>'+rooms[r]+' · '+day.toLocaleDateString('nb-NO')+'</p><form id="details"><label>Fra kl.<input required type="number" id="from" min="8" max="21"></label><label>Til kl.<input required type="number" id="until" min="9" max="22"></label>'+(admin?'<label>Ansvarlig<select id="who"><option>Trude</option><option>Lena</option><option>Birthe</option><option>Marianne</option></select></label><label>Aktivitet<input id="title" required maxlength="45"></label>':'<p id="cost"></p>')+'<p id="warn" role="alert"></p><button class="go">'+(admin?'Lagre i demo':'Vis forespørsel')+'</button></form>';
+ el('from').value=h;el('until').value=e?e.end:h+1;
+ if(admin){el('title').value=e?.title||'';el('who').value=e?.who||'Trude';
+ if(e){let del=document.createElement('button');del.textContent='Fjern reservasjon';del.onclick=()=>{events=events.filter(x=>x!==e);box.close();paint()};el('inner').append(del)}}
+ else{el('details').oninput=()=>el('cost').textContent=Math.max(0,el('until').value-el('from').value)*150+' kr per ekvipasje';el('details').oninput()}
+ el('details').onsubmit=ev=>{
+ ev.preventDefault();let book={date:dateKey(day),room:r,start:+el('from').value,end:+el('until').value};
+ if(book.end<=book.start||clash(book,e)){el('warn').textContent='Velg et gyldig, ledig tidsrom.';return}
+ if(admin){book.title=el('title').value.trim();if(!book.title)return;book.who=el('who').value;if(e)Object.assign(e,book);else events.push(book);box.close();paint()}
+ else{el('inner').innerHTML='<h2>Utkast til Trude</h2><p>Hei! Kan jeg leie '+rooms[r].toLowerCase()+' den '+day.toLocaleDateString('nb-NO')+' kl. '+book.start+'–'+book.end+'?</p><p>Demo · Ingen melding er sendt. Leie må bekreftes av utleier.</p>'}
+ };box.showModal()}
+paint();
+</script></body></html>
