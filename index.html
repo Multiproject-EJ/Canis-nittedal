@@ -301,4 +301,4 @@ function closeNav(){toggleMenu.setAttribute('aria-expanded','false')}
 toggleMenu.onclick=()=>toggleMenu.setAttribute('aria-expanded',String(toggleMenu.getAttribute('aria-expanded')!=='true'));
 document.addEventListener('click',ev=>{if(ev.target!==toggleMenu)closeNav()});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&toggleMenu.getAttribute('aria-expanded')==='true'){closeNav();toggleMenu.focus()}});
-</script><script src="calendar.js?v=1"></script></body></html>
+</script><script src="calendar.js?v=2"></script></body></html>
