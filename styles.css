@@ -1020,8 +1020,8 @@ section[id]{scroll-margin-top:65px}
 .section-heading{margin-bottom:22px}
 #kalender{padding-bottom:0}
 #slots>strong.rosa:nth-child(2),#slots>strong.gronn:nth-child(3){top:65px}
-#slots{gap:4px;grid-template-columns:36px 1fr 1fr}
-#slots span{font-size:12px;align-self:center}
+#slots{gap:4px;grid-template-columns:max-content minmax(0,1fr) minmax(0,1fr)}
+#slots > span{font-size:13px;align-self:center;white-space:nowrap;overflow-wrap:normal;font-variant-numeric:tabular-nums;padding-inline:2px}
 #slots>*{line-height:1.35}
 #days{gap:2px;margin:12px 0}
 #days button{border-radius:12px;font-size:12px}
