@@ -44,7 +44,7 @@ function paint(){
  $('month').textContent=date.toLocaleDateString('nb-NO',{month:'long',year:'numeric',timeZone:'UTC'});
  changePassword.hidden=!token;
  $('login').textContent=token?'Logg ut':'Logg inn';
- $('guide').textContent=token?'Velg en tid for å reservere, eller trykk på en aktivitet for å endre den.':'Kalenderen viser registrerte reservasjoner. Velg en tid og spør om leie. Trude må bekrefte at rommet er ledig.';
+ $('guide').textContent=token?'Velg en tid for å reservere, eller trykk på en aktivitet for å endre den.':'Kalenderen viser registrerte reservasjoner. Velg en tid og spør om leie.';
  const days=$('days');days.replaceChildren();
  for(let i=0;i<7;i++){
   const d=shift(date,i-(date.getUTCDay()+6)%7),on=key(d)===key(date);
