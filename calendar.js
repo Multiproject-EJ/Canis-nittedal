@@ -53,7 +53,7 @@ function paint(){
  }
  const grid=$('slots');grid.replaceChildren();
  if(!ready)return;
- grid.append(node('span',''),node('strong',rooms[0],'rosa'),node('strong',rooms[1],'gronn'));
+ grid.append(node('span',''),node('strong',rooms[0]+' · 42\u00a0m²','rosa'),node('strong',rooms[1]+' · 31\u00a0m²','gronn'));
  const past=key(date)<key(today()),hour=Number(new Intl.DateTimeFormat('nb-NO',{hour:'2-digit',hourCycle:'h23',timeZone:'Europe/Oslo'}).format(new Date()));
  for(let h=8;h<22;h++){
   grid.append(node('span',time(h)));
